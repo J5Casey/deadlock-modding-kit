@@ -1,0 +1,24 @@
+#!/bin/bash
+# Deadlock modding kit front-end:  tools/dl <command> [args]   (tools/dl help lists everything)
+K=$(cd "$(dirname "$0")" && pwd)
+declare -A CMD=(
+  [running]=game/running.sh   [find]=game/find.sh     [extract]=game/extract.sh  [block]=game/block.sh
+  [addons]=game/addons.sh     [gameinfo]=game/gameinfo.sh
+  [heroes]=game/heroes.py     [hero]=game/hero.py     [sound]=game/sound.py
+  [kv3patch]=res/kv3patch.mjs [vtex]=res/vtex.py      [vsnd]=res/vsnd.sh         [vpk]=res/vpk.sh
+  [vpk-shared]=res/vpk_shared.py [roundtrip]=res/roundtrip.sh
+  [hue-tex]=color/hue_tex.py  [hue-kv3]=color/hue_kv3.py [pattern]=color/pattern.py [swatch]=color/swatch.py
+  [rc]=model/rc.sh            [export]=model/export.sh [preview]=model/preview.sh
+  [panorama]=panorama/build.sh [hud-host]=panorama/hud_host.sh
+)
+R=$(dirname "$K")
+run() { case "$1" in *.mjs) node "$K/$@" ;; *.py) "$R/.venv/bin/python" "$K/$@" ;; *) "$K/$@" ;; esac; }
+if [ -z "$1" ] || [ "$1" = help ]; then
+  echo "tools/dl <command>   (details: tools/README.md, or tools/dl <command> -h)"
+  for c in $(printf '%s\n' "${!CMD[@]}" | sort); do
+    d=$(grep -m1 -E '^(# |// |""")' "$K/${CMD[$c]}" | sed -E 's/^(# |\/\/ |""")//; s/"""$//')
+    printf '  %-11s %s\n' "$c" "$d"
+  done; exit 0
+fi
+f=${CMD[$1]}; [ -n "$f" ] || { echo "unknown command: $1 (tools/dl help)"; exit 1; }
+shift; run "$f" "$@"
