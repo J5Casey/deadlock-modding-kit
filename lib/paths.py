@@ -7,4 +7,4 @@ GAME = Path(os.environ.get("GAME", Path.home() / ".local/share/Steam/steamapps/c
 PAK, ADDONS = GAME / "pak01_dir.vpk", GAME / "addons"
 S2V = KIT / "s2v" / "Source2Viewer-CLI"
 def game_running():
-    return any(l.strip().lower() == "deadlock.exe" for l in subprocess.run(["ps", "-eo", "comm"], capture_output=True, text=True).stdout.splitlines())
+    return subprocess.run(["pgrep", "-f", r"^[A-Za-z]:.*[\\/]deadlock\.exe"], capture_output=True).returncode == 0
