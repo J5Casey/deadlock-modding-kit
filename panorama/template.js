@@ -1,5 +1,5 @@
 "use strict";
-// MYMOD: starter HUD script (made by tools/panorama/hud_host.sh). Runs every time the HUD is built (each match/hideout).
+// MYMOD: starter HUD script (made by the Deadlock modding kit, panorama/hud_host.sh). Runs every time the HUD is built (each match/hideout).
 // Lessons baked in: a layer on the top panel OUTLIVES the HUD, so delete old ones by id prefix and make a fresh id;
 // panel ids are read-only; clicks only reach panels while the cursor is free (shop open: class gShopOpen);
 // errors are silent unless you show them, so TEST puts them on screen.
@@ -24,7 +24,7 @@
   }
   // settings that survive HUD rebuilds until the game closes: top.SetAttributeString / GetAttributeString
   // play a sound event: $.DispatchEvent("PlaySoundEffect", "<event name>")
-  // images: backgroundImage: 'url("s2r://panorama/images/<path>_png.vtex")' (encode with tools/dl vtex)
+  // images: backgroundImage: 'url("s2r://panorama/images/<path>_png.vtex")' (encode with dl vtex)
   const label = $.CreatePanel("Label", layer, "", { text: "MYMOD loaded" });
   Object.assign(label.style, { color: "#ffd000", fontSize: "24px", margin: "40px", visibility: TEST ? "visible" : "collapse" });
   (function tick() {                         // a loop: stop when the HUD is torn down

@@ -1,7 +1,7 @@
 """Image -> Source 2 texture (.vtex_c): vtex.py <in.png> <out.vtex_c> [--rgba] [--no-mips] [--size WxH]
 Default BC7 (what the game ships: 4x smaller than --rgba, tiny quality cost). Sides must be powers of two
 (--size resizes). Use the exact path of the game texture you replace. Check with: dl block <out> --info
-Animated sheets (particles): see truejectiles/src/vtex.js (sheet option)."""
+Animated sheets (particles): see js/vtex.js (sheet option)."""
 import sys, struct, base64, argparse, numpy as np
 from pathlib import Path
 from PIL import Image

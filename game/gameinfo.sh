@@ -18,5 +18,5 @@ ind, nl = m.group(1), "\r\n" if "\r\n" in t else "\n"
 ins = "".join(f"{ind}{k}\t\t\t\t{v}{nl}" for k, v in (("Game", "citadel/addons"), ("Mod", "citadel"), ("Write", "citadel")))
 open(p, "w", newline="").write(t[:m.start()] + ins + t[m.start():])
 P
-       ok && echo "fixed (backup in tools/.cache)" ;;
+       ok && echo "fixed (backup in .cache)" ;;
 esac

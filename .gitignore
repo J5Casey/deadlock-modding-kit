@@ -1,0 +1,6 @@
+s2v
+.cache/
+.venv/
+gb/profile/
+gb/state.json
+__pycache__/

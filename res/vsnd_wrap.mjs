@@ -2,8 +2,8 @@
 // node vsnd_wrap.mjs <template.vsnd_c> <template CTRL as KV3 text> <in.mp3> <sample count> <rate> <out.vsnd_c>
 // Layout: resource header (version 5) with RED2, an empty DATA, CTRL (binary KV3), then the MP3 bytes.
 import fs from 'node:fs';
-import { parseKV3Text } from '../../truejectiles/src/kv3text.js';
-import { encodeKV3 } from '../../truejectiles/src/kv3.js';
+import { parseKV3Text } from '../js/kv3text.js';
+import { encodeKV3 } from '../js/kv3.js';
 const [tplPath, ctrlText, mp3Path, samples, rate, out] = process.argv.slice(2);
 const tpl = fs.readFileSync(tplPath), tv = new DataView(tpl.buffer, tpl.byteOffset, tpl.byteLength);
 const blocks = {};

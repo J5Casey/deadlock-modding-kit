@@ -1,11 +1,13 @@
 # Deadlock modding kit
 
-One front-end for everything we've built: `tools/dl <command>` (`tools/dl help` lists them, each script's top comment
-is its manual). Generic versions live here; per-mod build scripts stay in their mods.
+Command-line tools for making Deadlock mods on Linux: one front-end, `dl <command>` (`./dl help` lists them, each script's
+top comment is its manual). My mods use it as a git submodule at `kit/` (`git submodule update --init`), so their build
+scripts call `kit/dl ...`.
 
-Setup: `tools/s2v/Source2Viewer-CLI` (gitignored), repo `.venv` with `vpk pillow numpy etcpak keyvalues3`, node 18+,
+Setup: `./setup.sh` (makes `.venv` with `vpk pillow numpy etcpak keyvalues3`), then put
+[Source2Viewer](https://github.com/ValveResourceFormat/ValveResourceFormat) CLI at `s2v/Source2Viewer-CLI`. Also node 18+,
 ffmpeg, blender (previews), CS2 + Wine prefix `~/Games/prefixes/cs2wine` with DXVK (only for `rc`/`panorama`).
-Caches (file list, game data index) go to `tools/.cache`, rebuilt automatically after game updates.
+Caches (file list, game data index) go to `.cache`, rebuilt automatically after game updates.
 
 ## Commands
 | area | command | what |
@@ -36,24 +38,24 @@ Caches (file list, game data index) go to `tools/.cache`, rebuilt automatically 
 ## Recipes
 **Recolor a hero** (Green Seven did exactly this):
 ```sh
-tools/dl hero seven                                   # code name, model, ability particles
-tools/dl extract w particles/abilities/gigawatt/ particles/weapon_fx/gigawatt/ models/heroes_staging/gigawatt_prisoner/materials/
+./dl hero seven                                   # code name, model, ability particles
+./dl extract w particles/abilities/gigawatt/ particles/weapon_fx/gigawatt/ models/heroes_staging/gigawatt_prisoner/materials/
 for f in w/dec/particles/*/gigawatt/*.vpcf; do                          # particles
-  tools/dl hue-kv3 $f t.txt --map "150-290:150,300-75:100" --keep-lum 150-290
-  tools/dl kv3patch w/raw/${f#w/dec/}_c t.txt out/${f#w/dec/}_c; done
-tools/dl hue-tex body.png green.png --map "330-60:135" --sat .8 --min-val .3 --mask m.png   # outfit
-tools/dl pattern veins green.png m.png final.png      # optional texture
-tools/dl vtex final.png out/<same path as the game's color texture>.vtex_c
-tools/dl block w/raw/.../x.vmat_c > m.txt; (edit g_vSelfIllumTint1); tools/dl kv3patch ...   # glow tint
-tools/dl vpk out green.vpk
+  ./dl hue-kv3 $f t.txt --map "150-290:150,300-75:100" --keep-lum 150-290
+  ./dl kv3patch w/raw/${f#w/dec/}_c t.txt out/${f#w/dec/}_c; done
+./dl hue-tex body.png green.png --map "330-60:135" --sat .8 --min-val .3 --mask m.png   # outfit
+./dl pattern veins green.png m.png final.png      # optional texture
+./dl vtex final.png out/<same path as the game's color texture>.vtex_c
+./dl block w/raw/.../x.vmat_c > m.txt; (edit g_vSelfIllumTint1); ./dl kv3patch ...   # glow tint
+./dl vpk out green.vpk
 ```
-Preview the outfit before building: `tools/dl export <model> e; tools/dl preview e/.../x.glb p.png <dir of edited pngs>`.
+Preview the outfit before building: `dl export <model> e; ./dl preview e/.../x.glb p.png <dir of edited pngs>`.
 
-**Replace a sound**: `tools/dl sound <event or path regex>` -> `tools/dl vsnd clip.mp3 out/<that vsnd path>_c` -> `vpk`.
+**Replace a sound**: `dl sound <event or path regex>` -> `dl vsnd clip.mp3 out/<that vsnd path>_c` -> `vpk`.
 Long clips get cut at the event's `vsnd_duration` (VisualNovel.PlayAs2D is 0.10 s).
 
-**HUD script** (skeleton, live K/D nerf): `tools/dl hud-host src mymod` -> edit `src/panorama/scripts/mymod.js` ->
-`tools/dl panorama src out` -> `tools/dl vpk out pak.vpk` -> test with `addons install` (set TEST=false before release).
+**HUD script** (skeleton, live K/D nerf): `dl hud-host src mymod` -> edit `src/panorama/scripts/mymod.js` ->
+`dl panorama src out` -> `dl vpk out pak.vpk` -> test with `addons install` (set TEST=false before release).
 
 **Ship**: users install through Deadlock Mod Manager (GameBanana, or My Mods > Add mod for a local vpk). `addons install`
 is only for quick tests and the manager doesn't track it.
@@ -72,6 +74,13 @@ is only for quick tests and the manager doesn't track it.
   big cloth look like a green screen (lower saturation, or `pattern`); bright accent colors on enemies are distracting.
 - GameBanana: upload new files first and archive old ones (never delete right away); wait ~60 s after upload before saving.
 
-## Project-specific (not generic)
-`build_presets.py`, `make_presets.py`, `shot_site.py`, `extract_icons.py` (TRUEjectiles site), `gb/` (GameBanana form
-automation), per-mod `mods/*/tools`. The binary writers are shared with the site: `truejectiles/src/{kv3,kv3text,vpcf,vtex,vpk}.js`.
+## Also here
+`gb/` (GameBanana upload form automation). `js/` holds the binary writers, copied from the
+[TRUEjectiles](https://github.com/J5Casey/truejectiles) site, which ships them to browsers: `kv3.js`, `kv3text.js`, `vpcf.js`,
+`vtex.js`, `vpk.js`, plus `vtex_rgba.mjs` (raw RGBA file to texture).
+
+## Mods built with it
+[TRUEjectiles](https://github.com/J5Casey/truejectiles), [BazingaLock](https://github.com/J5Casey/bazingalock),
+[Medieval Chat](https://github.com/J5Casey/medieval-chat), [Rem I Love NY shirt](https://github.com/J5Casey/rem-nyc).
+
+License: GPL-3.0.

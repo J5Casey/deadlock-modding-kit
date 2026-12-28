@@ -3,8 +3,8 @@
 // format (guid from its header) and every other block is copied byte for byte, so references stay valid as long as
 // you only change values, not resource paths. Binary blobs (#[..]) in the text are not supported.
 import { readFileSync, writeFileSync } from "fs";
-import { encodeKV3 } from "../../truejectiles/src/kv3.js";
-import { parseKV3Text } from "../../truejectiles/src/kv3text.js";
+import { encodeKV3 } from "../js/kv3.js";
+import { parseKV3Text } from "../js/kv3text.js";
 const [inp, txt, outp, which = "DATA"] = process.argv.slice(2);
 if (!outp) { console.error("kv3patch.mjs <in.X_c> <edited.txt> <out.X_c> [BLOCK]"); process.exit(1); }
 const src = new Uint8Array(readFileSync(inp)), dv = new DataView(src.buffer, src.byteOffset);
