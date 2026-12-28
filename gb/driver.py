@@ -2,7 +2,7 @@
 import os, sys, io, traceback, contextlib, socket
 from playwright.sync_api import sync_playwright
 UA="Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0"
-SOCK="/tmp/claude-1000/s/856799703827/scratchpad/gb.sock"
+SOCK=os.environ.get("GB_SOCK", "/tmp/gb-driver.sock")
 with sync_playwright() as p:
     b=p.firefox.launch(); c=b.new_context(storage_state=str(__import__("pathlib").Path(__file__).parent / "state.json"),user_agent=UA,viewport={"width":1400,"height":1000})
     pg=c.new_page(); pg.on("dialog",lambda d:(print("DIALOG",d.message),d.accept()))
